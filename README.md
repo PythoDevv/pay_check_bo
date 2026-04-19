@@ -11,21 +11,24 @@ Telegram bot: foydalanuvchi to'lov chekini yuboradi → admin tasdiqlaydi → ma
 ## Lokalda ishga tushirish
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+# 1. Virtual environment (faqat birinchi marta)
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
-# .env faylini to'ldiring (BOT_TOKEN, DATABASE_URL, DEFAULT_ADMIN_IDS, ...)
+# 2. .env faylini to'ldiring (BOT_TOKEN, DATABASE_URL, DEFAULT_ADMIN_IDS)
 cp .env.example .env
 
-# PostgreSQL'da user va db yarating (bir martalik):
+# 3. PostgreSQL'da user va db yarating (bir martalik):
 sudo -u postgres psql -c "CREATE USER postgresql WITH PASSWORD 'postgresql' SUPERUSER;"
 sudo -u postgres psql -c "CREATE DATABASE paycheck_db OWNER postgresql;"
 
-# Botni ishga tushiring:
+# 4. Botni ishga tushiring:
 python app.py
 ```
 
 Schema avtomatik yaratiladi (Base.metadata.create_all).
+`.venv` papkasi nuqta bilan boshlangani uchun yashirin — `ls -la` bilan ko'rinadi.
 
 ## Testlar
 
