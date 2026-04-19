@@ -1,0 +1,15 @@
+[Unit]
+Description=Pay Check Bot
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/pay_check_bot
+EnvironmentFile=/opt/pay_check_bot/.env
+ExecStart=/opt/pay_check_bot/.venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
