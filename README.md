@@ -65,9 +65,9 @@ journalctl -u pay-check-bot -f
 
 1. Default admin sifatida `.env` ga o'z Telegram ID ingizni qo'shing (DEFAULT_ADMIN_IDS).
 2. Botga `/admin` yuboring.
-3. Sozlamalar:
+3. **Birinchi marta majburiy** — Sozlamalar:
    - "🛡 Tekshiruv guruhi" — admin checklarni ko'radigan guruh (xabarni shu yerga forward qiling yoki ID yuboring).
-   - "🎯 Maqsadli guruh" — to'lov qilgan odam qo'shiladigan guruh.
+   - "🎯 Maqsadli guruh" — to'lov qilgan odam qo'shiladigan guruh (bot bu yerda admin + invite users huquqi bo'lishi shart).
    - "✏️ Start matni" / "✏️ Tasdiq matni" / "✏️ Rad matni" — shablonlar.
    - "🗓 Excel kuni" / "🕘 Excel vaqti" — haftalik avtomatik Excel jo'natish vaqti.
 4. "👥 Adminlar" → "➕ Admin qo'shish" — yangi admin Telegram ID si.

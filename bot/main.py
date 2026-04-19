@@ -29,10 +29,6 @@ async def _seed_defaults(sessionmaker, cfg: Config):
     async with sessionmaker() as s:
         for tid in cfg.default_admin_ids:
             await repo.upsert_admin(s, telegram_id=tid, username=None, added_by=None, is_default=True)
-        if cfg.target_group_id is not None and (await repo.get_setting(s, "target_group_id")) in (None, ""):
-            await repo.set_setting(s, "target_group_id", str(cfg.target_group_id))
-        if cfg.admin_review_group_id is not None and (await repo.get_setting(s, "admin_review_group_id")) in (None, ""):
-            await repo.set_setting(s, "admin_review_group_id", str(cfg.admin_review_group_id))
         await s.commit()
 
 
